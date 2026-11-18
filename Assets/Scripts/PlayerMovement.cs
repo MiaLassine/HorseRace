@@ -1,16 +1,23 @@
+using UnityEditor.Build;
 using UnityEngine;
 
 public class PlayerMovement : MonoBehaviour
 {
-    // Start is called once before the first execution of Update after the MonoBehaviour is created
-    void Start()
-    {
-        
-    }
+    [SerializeField] private Rigidbody rbPlayer;
+    [SerializeField] private float speed = 3.0f;
 
-    // Update is called once per frame
-    void Update()
+    void FixedUpdate()
     {
-        
+        rbPlayer.AddForce(0.0f, 0.0f, Time.fixedDeltaTime * speed);
+
+        if (Input.GetKey(KeyCode.LeftArrow))
+        {
+            rbPlayer.AddForce(-5.0f, 0.0f, 0.0f, ForceMode.VelocityChange);
+        }
+
+        if(Input.GetKey(KeyCode.RightArrow))
+        {
+            rbPlayer.AddForce(5.0f, 0.0f, 0.0f, ForceMode.VelocityChange);
+        }
     }
 }
